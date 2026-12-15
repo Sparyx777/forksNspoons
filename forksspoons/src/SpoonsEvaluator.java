@@ -17,7 +17,7 @@ public interface SpoonsEvaluator{
     int rateTaskEnergyCost(Scanner scanner, String taskName);
 
     // Calculate relief using ONLY the Fork's impact rating and the user's dailySpoonBudget
-    default int calculateImpactRelief(int impactRating, int dailySpoonBudget) {
+    static int calculateImpactRelief(int impactRating, int dailySpoonBudget) {
         double reliefRatio = Math.max(0, Math.min(10, impactRating)) / 10.0;
         return (int) Math.round(dailySpoonBudget * reliefRatio);
     }

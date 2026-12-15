@@ -19,9 +19,13 @@ import java.time.LocalDate;
 public class ForkTask extends Task{
     private int impact; // How many days this task has blocked the user
 
-    public ForkTask(String name, String description, LocalDate dueDate, int energyCost, int impact) {
-        super(name, description, dueDate, energyCost);
+    public ForkTask(String name, String description, LocalDate dueDate, int energyCost, boolean isCompleted, int impact) {
+        super(name, description, dueDate, energyCost, isCompleted);
         this.impact = impact;
+    }
+    //example of overloaded object constructor:
+    public ForkTask(String name, String description, LocalDate dueDate, int energyCost, int impact){
+        this(name, description, dueDate, energyCost, false, impact);
     }
 
     public int getImpact() {
@@ -44,6 +48,23 @@ public class ForkTask extends Task{
     public String toString() {
         return super.toString() + " | Days Task has impeded you: " + impact;
     }
+
+
+    //code generated with google AI assistance to incorporate JSON.
+    @Override
+    public String toJson() {
+        return String.format(
+                "  {\"type\": \"FORK\", \"id\": %d, \"name\": \"%s\", \"description\": \"%s\", \"dueDate\": \"%s\", " +
+                        "\"energyCost\": %d, \"isCompleted\": %b, \"Impact\": %d}",
+                getId(),
+                escapeJson(getName()),
+                escapeJson(getDescription()),
+                getDueDate(),
+                getEnergyCost(),
+                isCompleted(),
+                impact);
+    }
+
 
 }
 
