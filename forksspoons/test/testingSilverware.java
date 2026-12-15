@@ -54,7 +54,7 @@ public class testingSilverware {
 
     @AfterEach
     void tearDown() throws IOException {
-        // Clean up the JSON file after each test so tests don't affect your real app data
+        // Clean up the JSON file after each test so tests don't affect real app data
         Files.deleteIfExists(TEST_SAVE_FILE);
 
         System.out.println("  SILVERWARE TRACKER - END OF TEST - DATA CLEARED");

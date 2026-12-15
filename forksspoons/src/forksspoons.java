@@ -202,7 +202,7 @@ public class forksspoons implements SpoonsEvaluator{
         if (selection >= 1 && selection <= PRESET_TASKS.length) {
             String chosenName = PRESET_TASKS[selection - 1];
 
-            // Uses your 1-argument overloaded constructor in SpoonTask!
+            // Uses 1-argument overloaded constructor in SpoonTask
             SpoonTask preset = new SpoonTask(chosenName);
             tasks.add(preset);
 

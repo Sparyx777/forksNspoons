@@ -38,6 +38,8 @@ public abstract class Task {
         this.description = description;
     }
     //***This code was developed with assistance from a Google AI inquiry set of
+    //Intor to Java was initially checked, including Chapters 31 through 37 from the online pdf's, but no chapter
+    //included JSON, nor the syntax on how to incorporate it.
     // * "How do I setup JSON in a Java app?", followed with "how do I setup JSON without GSON?"
     public abstract String toJson();
 
